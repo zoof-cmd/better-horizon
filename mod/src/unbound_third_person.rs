@@ -45,7 +45,7 @@ static STATE: Mutex<State> = Mutex::new(State::new());
 
 fn local_rotation(host: &dyn ClientHost) -> Option<[f32; 2]> {
     let player = host.local_player()?;
-    host.entity_rotation(player.entity())
+    player.entity().rotation(host)
 }
 
 fn is_active(host: &dyn ClientHost) -> bool {
