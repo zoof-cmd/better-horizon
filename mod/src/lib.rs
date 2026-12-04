@@ -20,6 +20,7 @@ mod shearablevines;
 mod shulkerboxtooltip;
 mod smooth_steps;
 mod smoothswapping;
+mod unbound_third_person;
 mod universalbonemeal;
 mod visuality;
 
@@ -43,6 +44,7 @@ const MODULES: &[(&str, bool)] = &[
     ("clickthrough", true),
     ("visuality", true),
     ("overflowingbars", true),
+    ("unbound_third_person", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -183,15 +185,33 @@ impl Hooks for Mod {
         }
     }
 
+    fn render_frame_pre(&self, host: &mut dyn ClientHost, event: &mut RenderFramePreEvent) {
+        // Always called: the module restores the player's view when the mode ends.
+        let active = on(host.setting(MOD_ID, "unbound_third_person"));
+        unbound_third_person::render_frame_pre(host, event, active);
+    }
+
+    fn camera_distance(&self, host: &dyn ClientHost, event: &mut CameraDistanceEvent<'_>) {
+        if on(host.setting(MOD_ID, "unbound_third_person")) {
+            unbound_third_person::camera_distance(host, event);
+        }
+    }
+
     fn camera_pose(&self, host: &dyn ClientHost, event: &mut CameraPoseEvent<'_>) {
         if on(host.setting(MOD_ID, "smooth_steps")) {
             smooth_steps::camera_pose(host, event);
+        }
+        if on(host.setting(MOD_ID, "unbound_third_person")) {
+            unbound_third_person::camera_pose(host, event);
         }
     }
 
     fn movement_input(&self, host: &dyn ClientHost, event: &mut MovementInputEvent) {
         if on(host.setting(MOD_ID, "invmove")) {
             invmove::movement_input(host, event);
+        }
+        if on(host.setting(MOD_ID, "unbound_third_person")) {
+            unbound_third_person::movement_input(host, event);
         }
     }
 

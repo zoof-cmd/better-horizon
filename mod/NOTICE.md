@@ -21,6 +21,7 @@ the original licence and author stay with the module.
 | clickthrough | [ClickThrough Plus](https://github.com/cassiancc/ClickThrough-Plus) 3.6.5 | cassiancc, Giselbaer | MIT | `src/clickthrough.rs` |
 | visuality | [Visuality](https://github.com/PinkGoosik/visuality) 0.7.15 | PinkGoosik | MIT | `src/visuality.rs` |
 | overflowingbars | [Overflowing Bars](https://github.com/Fuzss/overflowing-bars) 26.3.0 | Fuzs | MPL-2.0 (the module file stays MPL-2.0) | `src/overflowingbars.rs` |
+| unbound_third_person | Unbound Third Person 1.0.6 (jar names no source repository) | Xeonz | MIT | `src/unbound_third_person.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 

@@ -45,5 +45,7 @@
   "better_horizon.module.visuality": "Частицы окружения",
   "better_horizon.module.visuality.tooltip": "Аметист поблёскивает, над песком и почвой душ поднимаются души (порт Visuality от PinkGoosik, MIT; ванильные частицы).",
   "better_horizon.module.overflowingbars": "Сердца в один ряд",
-  "better_horizon.module.overflowingbars.tooltip": "Здоровье, поглощение и броня сверх 20 не растут новыми рядами: следующие очки рисуются поверх, рядом число слоёв ×N (порт Overflowing Bars от Fuzs, MPL-2.0)."
+  "better_horizon.module.overflowingbars.tooltip": "Здоровье, поглощение и броня сверх 20 не растут новыми рядами: следующие очки рисуются поверх, рядом число слоёв ×N (порт Overflowing Bars от Fuzs, MPL-2.0).",
+  "better_horizon.module.unbound_third_person": "Свободная камера от третьего лица",
+  "better_horizon.module.unbound_third_person.tooltip": "В виде сзади (F5) мышь вращает камеру вокруг игрока, WASD двигают относительно камеры, игрок поворачивается туда, куда идёт (порт Unbound Third Person от Xeonz, MIT)."
 }
