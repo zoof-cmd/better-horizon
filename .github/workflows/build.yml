@@ -67,19 +67,6 @@ jobs:
             libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev libvulkan-dev \
             libfontconfig-dev libfreetype-dev libssl-dev libx11-dev libxcb1-dev \
             libxcursor-dev libxrandr-dev libxi-dev libx11-xcb-dev
-      - name: Package mod/ as the .hmod
-        id: package
-        run: |
-          set -euo pipefail
-          version=$(sed -n 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' mod/horizon-mod.toml | head -1)
-          test -n "$version"
-          out="$RUNNER_TEMP/$MOD_ID-$version.hmod"
-          # A .hmod is a zip of the project, source included; the launcher compiles it.
-          ( cd mod && zip -q -r -X "$out" . -x 'target/*' -x '.git/*' )
-          unzip -l "$out" | head -20
-          unzip -p "$out" horizon-mod.toml | grep -q "^id = \"$MOD_ID\""
-          echo "file=$out" >> "$GITHUB_OUTPUT"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Cache Minecraft's pinned files
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
@@ -110,6 +97,25 @@ jobs:
           test -x horizon-linux-x86_64/horizon-native-build
           test -x horizon-linux-x86_64/horizon-prepare
           head -c 400 prebuilt/horizon-prebuilt.json; echo
+      - name: Package mod/ as the .hmod
+        id: package
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' mod/horizon-mod.toml | head -1)
+          test -n "$version"
+          out="$RUNNER_TEMP/$MOD_ID-$version.hmod"
+          # Pin the mod to the release it is checked against (its prebuilt game's commit).
+          commit=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' \
+            "$RUNNER_TEMP/rel/prebuilt/horizon-prebuilt.json")
+          echo "$commit" | grep -Eq '^[0-9a-f]{40}$'
+          sed -i -E "s/^horizon = \"[0-9a-f]{40}\"/horizon = \"$commit\"/" mod/horizon-mod.toml
+          grep -n '^horizon = ' mod/horizon-mod.toml
+          # A .hmod is a zip of the project, source included; the launcher compiles it.
+          ( cd mod && zip -q -r -X "$out" . -x 'target/*' -x '.git/*' )
+          unzip -l "$out" | head -20
+          unzip -p "$out" horizon-mod.toml | grep -q "^id = \"$MOD_ID\""
+          echo "file=$out" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Minecraft 26.3 from Mojang (pinned by research-lock.json)
         working-directory: horizon
         run: python3 tools/zoof/fetch_minecraft.py "$RUNNER_TEMP/minecraft"
