@@ -7,6 +7,6 @@ the original licence and author stay with the module.
 |---|---|---|---|---|
 | shearablevines | [Shearable Vines](https://github.com/Roundaround/mc-fabric-shearable-vines) 2.0.0+26.3 | Roundaround | MIT | `src/shearablevines.rs` |
 
-Original licence texts are in `licenses/`.
+Original licence texts are the `LICENSE-<module>` files beside this one.
 
 Only mods whose licence allows publishing a derivative are ported here.
