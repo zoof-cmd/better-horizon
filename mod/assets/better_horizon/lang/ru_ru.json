@@ -12,5 +12,8 @@
   "better_horizon.module.flyspeed": "Скорость полёта",
   "better_horizon.module.flyspeed.tooltip": "В полёте колесо мыши меняет скорость (порт Flyspeed от 1Hue, Limited и Polished, MIT).",
   "better_horizon.module.shulkerboxtooltip": "Содержимое шалкера",
-  "better_horizon.module.shulkerboxtooltip.tooltip": "Подсказка шалкера и других заполненных контейнеров показывает, что внутри (порт ShulkerBoxTooltip от MisterPeModder, MIT)."
+  "better_horizon.module.shulkerboxtooltip.tooltip": "Подсказка шалкера и других заполненных контейнеров показывает, что внутри (порт ShulkerBoxTooltip от MisterPeModder, MIT).",
+  "better_horizon.module.easy_freecam": "Свободная камера",
+  "better_horizon.module.easy_freecam.tooltip": "Клавиша (по умолчанию F6) отцепляет камеру: летайте ею клавишами движения, пока игрок стоит на месте (порт Easy Freecam от Elpu7, MIT).",
+  "better_horizon.key.freecam": "Свободная камера"
 }

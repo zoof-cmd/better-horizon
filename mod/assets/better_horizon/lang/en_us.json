@@ -12,5 +12,8 @@
   "better_horizon.module.flyspeed": "Fly Speed",
   "better_horizon.module.flyspeed.tooltip": "While flying, the mouse wheel changes your flight speed (port of Flyspeed by 1Hue, Limited and Polished, MIT).",
   "better_horizon.module.shulkerboxtooltip": "Shulker Box Tooltip",
-  "better_horizon.module.shulkerboxtooltip.tooltip": "Tooltips of shulker boxes and other filled containers list what is inside (port of ShulkerBoxTooltip by MisterPeModder, MIT)."
+  "better_horizon.module.shulkerboxtooltip.tooltip": "Tooltips of shulker boxes and other filled containers list what is inside (port of ShulkerBoxTooltip by MisterPeModder, MIT).",
+  "better_horizon.module.easy_freecam": "Easy Freecam",
+  "better_horizon.module.easy_freecam.tooltip": "A key (F6 by default) frees the camera: fly it with the movement keys while you stay in place (port of Easy Freecam by Elpu7, MIT).",
+  "better_horizon.key.freecam": "Toggle freecam"
 }

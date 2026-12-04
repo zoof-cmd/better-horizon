@@ -7,6 +7,7 @@
 use mod_api::*;
 
 mod disable_front_camera;
+mod easy_freecam;
 mod fallingtree;
 mod flyspeed;
 mod rightclickharvest;
@@ -25,6 +26,7 @@ const MODULES: &[(&str, bool)] = &[
     ("disable_front_camera", true),
     ("flyspeed", true),
     ("shulkerboxtooltip", true),
+    ("easy_freecam", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -51,6 +53,7 @@ impl Hooks for Mod {
             let _ = r.register_setting(spec);
         }
         shearablevines::register(r, cx);
+        easy_freecam::register(r, cx);
     }
 
     fn use_item_on_block(&self, mut host: HostSide, event: &mut UseItemOnBlockEvent<'_>) -> Flow {
@@ -94,6 +97,19 @@ impl Hooks for Mod {
         } else {
             flyspeed::forget();
         }
+        if on(host.setting(MOD_ID, "easy_freecam")) {
+            easy_freecam::client_tick_post(host, event);
+        } else {
+            easy_freecam::disable();
+        }
+    }
+
+    fn camera_pose(&self, host: &dyn ClientHost, event: &mut CameraPoseEvent<'_>) {
+        easy_freecam::camera_pose(host, event);
+    }
+
+    fn movement_input(&self, host: &dyn ClientHost, event: &mut MovementInputEvent) {
+        easy_freecam::movement_input(host, event);
     }
 
     fn mouse_scrolling(&self, host: &mut dyn ClientHost, event: &mut MouseScrollingEvent) -> Flow {
