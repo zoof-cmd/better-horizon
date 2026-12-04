@@ -12,7 +12,6 @@ the original licence and author stay with the module.
 | disable_front_camera | Disable Front Camera 1.2.22 (no source repository published) | DrHirsch | MIT | `src/disable_front_camera.rs` |
 | flyspeed | [Flyspeed](https://modrinth.com/mod/flightspeed) 2.0.1 | 1Hue, Limited, Polished | MIT per fabric.mod.json; the jar's licence file (LICENSE-flyspeed) is CC0-1.0 | `src/flyspeed.rs` |
 | shulkerboxtooltip | [ShulkerBoxTooltip](https://github.com/MisterPeModder/ShulkerBoxTooltip) 5.4.2+26.3 | MisterPeModder | MIT | `src/shulkerboxtooltip.rs` |
-| easy_freecam | [Easy Freecam](https://github.com/Elpu7/easy-freecam) 2.0+26.3 | Elpu7 | MIT | `src/easy_freecam.rs` |
 | smooth_steps | [Smooth Steps](https://modrinth.com/mod/smooth-steps) 1.2.1 | Countered! | MIT | `src/smooth_steps.rs` |
 | invmove | [InvMove](https://github.com/PieKing1215/InvMove) 0.9.6 | PieKing1215 | LGPL-3.0-only (the module file stays LGPL-3.0-only) | `src/invmove.rs` |
 

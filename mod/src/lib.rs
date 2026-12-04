@@ -7,7 +7,6 @@
 use mod_api::*;
 
 mod disable_front_camera;
-mod easy_freecam;
 mod fallingtree;
 mod flyspeed;
 mod invmove;
@@ -28,7 +27,6 @@ const MODULES: &[(&str, bool)] = &[
     ("disable_front_camera", true),
     ("flyspeed", true),
     ("shulkerboxtooltip", true),
-    ("easy_freecam", true),
     ("smooth_steps", true),
     ("invmove", true),
 ];
@@ -57,7 +55,6 @@ impl Hooks for Mod {
             let _ = r.register_setting(spec);
         }
         shearablevines::register(r, cx);
-        easy_freecam::register(r, cx);
     }
 
     fn use_item_on_block(&self, mut host: HostSide, event: &mut UseItemOnBlockEvent<'_>) -> Flow {
@@ -101,27 +98,18 @@ impl Hooks for Mod {
         } else {
             flyspeed::forget();
         }
-        if on(host.setting(MOD_ID, "easy_freecam")) {
-            easy_freecam::client_tick_post(host, event);
-        } else {
-            easy_freecam::disable();
-        }
     }
 
     fn camera_pose(&self, host: &dyn ClientHost, event: &mut CameraPoseEvent<'_>) {
-        // Smooth the player's own camera first; a free camera then replaces the position.
         if on(host.setting(MOD_ID, "smooth_steps")) {
             smooth_steps::camera_pose(host, event);
         }
-        easy_freecam::camera_pose(host, event);
     }
 
     fn movement_input(&self, host: &dyn ClientHost, event: &mut MovementInputEvent) {
         if on(host.setting(MOD_ID, "invmove")) {
             invmove::movement_input(host, event);
         }
-        // A free camera takes whatever movement there is, last.
-        easy_freecam::movement_input(host, event);
     }
 
     fn mouse_scrolling(&self, host: &mut dyn ClientHost, event: &mut MouseScrollingEvent) -> Flow {
