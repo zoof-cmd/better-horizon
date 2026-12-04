@@ -6,7 +6,9 @@
 //! toggle is on.
 use mod_api::*;
 
+mod disable_front_camera;
 mod fallingtree;
+mod flyspeed;
 mod rightclickharvest;
 mod shearablevines;
 mod universalbonemeal;
@@ -19,15 +21,20 @@ const MODULES: &[(&str, bool)] = &[
     ("rightclickharvest", true),
     ("universalbonemeal", true),
     ("fallingtree", true),
+    ("disable_front_camera", true),
+    ("flyspeed", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
+fn on(stored: Option<String>) -> bool {
+    stored.as_deref() != Some("false")
+}
+
 fn enabled(host: &HostSide, key: &str) -> bool {
-    let stored = match host {
+    on(match host {
         HostSide::Server(s) => s.setting(MOD_ID, key),
         HostSide::Client(c) => c.setting(MOD_ID, key),
-    };
-    stored.as_deref() != Some("false")
+    })
 }
 
 #[derive(Default)]
@@ -66,9 +73,35 @@ impl Hooks for Mod {
     }
 
     fn break_block(&self, host: &mut dyn ServerHost, event: &mut BreakBlockEvent<'_>) -> Flow {
-        if host.setting(MOD_ID, "fallingtree").as_deref() == Some("false") {
+        if !on(host.setting(MOD_ID, "fallingtree")) {
             return Flow::Continue;
         }
         fallingtree::break_block(host, event)
+    }
+
+    fn camera_type_cycle(&self, host: &mut dyn ClientHost, event: &mut CameraTypeCycleEvent<'_>) {
+        if on(host.setting(MOD_ID, "disable_front_camera")) {
+            disable_front_camera::camera_type_cycle(host, event);
+        }
+    }
+
+    fn client_tick_post(&self, host: &mut dyn ClientHost, event: &mut ClientTickPostEvent) {
+        // Off: the tick forgets the flying player, so the multiplier stops applying.
+        if on(host.setting(MOD_ID, "flyspeed")) {
+            flyspeed::client_tick_post(host, event);
+        } else {
+            flyspeed::forget();
+        }
+    }
+
+    fn mouse_scrolling(&self, host: &mut dyn ClientHost, event: &mut MouseScrollingEvent) -> Flow {
+        if !on(host.setting(MOD_ID, "flyspeed")) {
+            return Flow::Continue;
+        }
+        flyspeed::mouse_scrolling(host, event)
+    }
+
+    fn living_flying_speed(&self, context: &dyn LoopContext, event: &mut LivingFlyingSpeedEvent<'_>) {
+        flyspeed::living_flying_speed(context, event);
     }
 }
