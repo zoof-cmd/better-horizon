@@ -14,7 +14,7 @@ capabilities = ["registries"]
 
 [native]
 game = "26.3"
-# zoof-cmd/horizon nightly-2026-12-03-7c2220d, the newest with a Linux SDK; the launcher tries
+# zoof-cmd/horizon nightly c5a34fd, the one CI builds against; the launcher tries
 # the build it has when this pin differs.
-horizon = "7c2220de26acc2cdbd90d98f87266dc298675443"
+horizon = "c5a34fdce3a98df3532c821c7923afac16ecb190"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
