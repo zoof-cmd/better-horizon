@@ -1,4 +1,6 @@
 {
   "better_horizon.module.shearablevines": "Стригущиеся лианы",
-  "better_horizon.module.shearablevines.tooltip": "Ножницы останавливают рост лианы (порт Shearable Vines от Roundaround, MIT)."
+  "better_horizon.module.shearablevines.tooltip": "Ножницы останавливают рост лианы (порт Shearable Vines от Roundaround, MIT).",
+  "better_horizon.module.rightclickharvest": "Сбор урожая правым кликом",
+  "better_horizon.module.rightclickharvest.tooltip": "Правый клик по спелой культуре собирает её и сажает заново (порт Right Click Harvest от Jamalam, MIT)."
 }

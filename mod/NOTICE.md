@@ -6,6 +6,7 @@ the original licence and author stay with the module.
 | Module | Original | Author | Licence | Source |
 |---|---|---|---|---|
 | shearablevines | [Shearable Vines](https://github.com/Roundaround/mc-fabric-shearable-vines) 2.0.0+26.3 | Roundaround | MIT | `src/shearablevines.rs` |
+| rightclickharvest | [Right Click Harvest](https://github.com/JamCoreModding/right-click-harvest) 4.6.2+26.3.x | Jamalam | MIT | `src/rightclickharvest.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 

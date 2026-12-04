@@ -6,12 +6,13 @@
 //! toggle is on.
 use mod_api::*;
 
+mod rightclickharvest;
 mod shearablevines;
 
 const MOD_ID: &str = "better_horizon";
 
 /// Every module: its settings key (also the toggle's translation key suffix) and default.
-const MODULES: &[(&str, bool)] = &[("shearablevines", true)];
+const MODULES: &[(&str, bool)] = &[("shearablevines", true), ("rightclickharvest", true)];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
 fn enabled(host: &HostSide, key: &str) -> bool {
@@ -39,6 +40,11 @@ impl Hooks for Mod {
     fn use_item_on_block(&self, mut host: HostSide, event: &mut UseItemOnBlockEvent<'_>) -> Flow {
         if enabled(&host, "shearablevines") {
             if let Flow::Cancel = shearablevines::use_item_on_block(host.reborrow(), event) {
+                return Flow::Cancel;
+            }
+        }
+        if enabled(&host, "rightclickharvest") {
+            if let Flow::Cancel = rightclickharvest::use_item_on_block(host.reborrow(), event) {
                 return Flow::Cancel;
             }
         }

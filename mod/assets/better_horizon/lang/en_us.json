@@ -1,4 +1,6 @@
 {
   "better_horizon.module.shearablevines": "Shearable Vines",
-  "better_horizon.module.shearablevines.tooltip": "Shears stop a vine from growing (port of Shearable Vines by Roundaround, MIT)."
+  "better_horizon.module.shearablevines.tooltip": "Shears stop a vine from growing (port of Shearable Vines by Roundaround, MIT).",
+  "better_horizon.module.rightclickharvest": "Right Click Harvest",
+  "better_horizon.module.rightclickharvest.tooltip": "Right-click a ripe crop to harvest and replant it (port of Right Click Harvest by Jamalam, MIT)."
 }
