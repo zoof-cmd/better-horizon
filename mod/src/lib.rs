@@ -81,13 +81,26 @@ impl Hooks for Mod {
         universalbonemeal::bonemeal(host, event)
     }
 
-    // Only windows bundlegui opened answer, so these need no toggle check.
-    fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut MenuClickedEvent) {
-        bundlegui::menu_clicked(host, event);
+    // The bundle window exists only after a right-click the toggle allowed, so the screen
+    // hooks need no toggle check.
+    fn screen_render_pre(&self, host: &dyn ClientHost, _event: &mut ScreenRenderPreEvent<'_>) -> Flow {
+        bundlegui::screen_render_pre(host)
     }
 
-    fn menu_closed(&self, host: &mut dyn ServerHost, event: &mut MenuClosedEvent) {
-        bundlegui::menu_closed(host, event);
+    fn screen_render_post(&self, host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
+        bundlegui::screen_render_post(host, event);
+    }
+
+    fn container_mouse_input_pre(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut ContainerMouseInputPreEvent,
+    ) -> Flow {
+        bundlegui::container_mouse_input_pre(host, event)
+    }
+
+    fn screen_closing(&self, _host: &dyn ClientHost, _event: &mut ScreenClosingEvent<'_>) {
+        bundlegui::screen_closing();
     }
 
     fn break_block(&self, host: &mut dyn ServerHost, event: &mut BreakBlockEvent<'_>) -> Flow {
@@ -110,6 +123,7 @@ impl Hooks for Mod {
         } else {
             flyspeed::forget();
         }
+        bundlegui::client_tick_post(host);
     }
 
     fn camera_pose(&self, host: &dyn ClientHost, event: &mut CameraPoseEvent<'_>) {

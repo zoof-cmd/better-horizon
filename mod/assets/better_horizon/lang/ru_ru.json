@@ -18,5 +18,5 @@
   "better_horizon.module.invmove": "Ходьба в инвентаре",
   "better_horizon.module.invmove.tooltip": "Ходите на WASD с открытым инвентарём или контейнером; кроме наковальни и творческого инвентаря (порт InvMove от PieKing1215, LGPL-3.0).",
   "better_horizon.module.bundlegui": "Окно мешка",
-  "better_horizon.module.bundlegui.tooltip": "Присядьте и нажмите ПКМ с мешком: откроется окно с его содержимым. Клик по стаку забирает его, клик по стаку в инвентаре кладёт в мешок (порт BundleGui от BoboTweaks, MIT)."
+  "better_horizon.module.bundlegui.tooltip": "Присядьте и нажмите ПКМ с мешком: откроется его окно. Клик по стаку берёт его на курсор, клик по панели со стаком на курсоре кладёт его в мешок, Shift-клик отправляет в инвентарь (порт BundleGui от BoboTweaks, MIT)."
 }

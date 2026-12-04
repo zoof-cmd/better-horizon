@@ -14,7 +14,7 @@ the original licence and author stay with the module.
 | shulkerboxtooltip | [ShulkerBoxTooltip](https://github.com/MisterPeModder/ShulkerBoxTooltip) 5.4.2+26.3 | MisterPeModder | MIT | `src/shulkerboxtooltip.rs` |
 | smooth_steps | [Smooth Steps](https://modrinth.com/mod/smooth-steps) 1.2.1 | Countered! | MIT | `src/smooth_steps.rs` |
 | invmove | [InvMove](https://github.com/PieKing1215/InvMove) 0.9.6 | PieKing1215 | LGPL-3.0-only (the module file stays LGPL-3.0-only) | `src/invmove.rs` |
-| bundlegui | BundleGui 1.0.0 (no source link in the jar) | BoboTweaks | MIT | `src/bundlegui.rs` |
+| bundlegui | BundleGui 1.0.0 (no source link in the jar) | BoboTweaks | MIT (code and the textures in `assets/better_horizon/textures/gui/sprites/bundlegui/`) | `src/bundlegui.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 

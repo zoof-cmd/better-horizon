@@ -18,5 +18,5 @@
   "better_horizon.module.invmove": "Inventory Move",
   "better_horizon.module.invmove.tooltip": "Walk with WASD while an inventory or a container is open; not in the anvil or the creative inventory (port of InvMove by PieKing1215, LGPL-3.0).",
   "better_horizon.module.bundlegui": "Bundle Window",
-  "better_horizon.module.bundlegui.tooltip": "Sneak and right-click with a bundle to open a window of its contents: click a stack to take it out or one in your inventory to put it in (port of BundleGui by BoboTweaks, MIT)."
+  "better_horizon.module.bundlegui.tooltip": "Sneak and right-click with a bundle to open its window: click a stack to take it, click the panel with a stack on the cursor to put it in, Shift-click to send it to the inventory (port of BundleGui by BoboTweaks, MIT)."
 }
