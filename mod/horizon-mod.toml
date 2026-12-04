@@ -1,0 +1,20 @@
+id = "better_horizon"
+name = "Better Horizon"
+version = "0.1.0"
+description = "Popular Fabric quality-of-life mods, ported to Horizon as one native mod. Each port is a module with its own switch in the mod's settings."
+authors = ["zoof-cmd"]
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/zoof-cmd/better-horizon"
+issues = "https://github.com/zoof-cmd/better-horizon/issues"
+# A native mod: Rust in src/, compiled by the launcher against the game build [native] pins.
+api = "0.2"
+# Ports touch both halves (an integrated server belongs to the client installation).
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+# zoof-cmd/horizon nightly-2026-12-03-7c2220d, the newest with a Linux SDK; the launcher tries
+# the build it has when this pin differs.
+horizon = "7c2220de26acc2cdbd90d98f87266dc298675443"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

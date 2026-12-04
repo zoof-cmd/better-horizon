@@ -1,0 +1,9 @@
+[package]
+name = "mod-better-horizon"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+# The pinned SDK's API crate; the launcher (and horizon-native-build in CI) provides it.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }

@@ -1,0 +1,4 @@
+target/
+mod/target/
+mod/.horizon/
+*.hmod

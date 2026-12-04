@@ -1,0 +1,9 @@
+# Ported mods
+
+Better Horizon as a whole is GPL-3.0-or-later. Each module ports a mod under its own licence;
+the original licence and author stay with the module.
+
+| Module | Original | Author | Licence | Source |
+|---|---|---|---|---|
+
+Only mods whose licence allows publishing a derivative are ported here.
