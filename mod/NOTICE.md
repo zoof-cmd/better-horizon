@@ -17,6 +17,8 @@ the original licence and author stay with the module.
 | bundlegui | BundleGui 1.0.0 (no source link in the jar) | BoboTweaks | MIT (code and the textures in `assets/better_horizon/textures/gui/sprites/bundlegui/`) | `src/bundlegui.rs` |
 | hidearmor | Hide Your Armor 1.7.1 | G10W5 | MIT per fabric.mod.json; the jar LICENSE file is CC0 | `src/hidearmor.rs` |
 | easyshulkerboxes | [Easy Shulker Boxes](https://github.com/Fuzss/easy-shulker-boxes) 26.3.3 | Fuzs | MPL-2.0 (the module file stays MPL-2.0) | `src/easyshulkerboxes.rs` |
+| smoothswapping | [Smooth Swapping](https://github.com/Schauweg/Smooth-Swapping) 0.9.11 | Schauweg, Riflusso | LGPL-3.0 (the module file stays LGPL-3.0-only) | `src/smoothswapping.rs` |
+| clickthrough | [ClickThrough Plus](https://github.com/cassiancc/ClickThrough-Plus) 3.6.5 | cassiancc, Giselbaer | MIT | `src/clickthrough.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 

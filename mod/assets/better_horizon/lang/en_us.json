@@ -37,5 +37,9 @@
   "better_horizon.hidearmor.others.tooltip": "Hide the chosen pieces on every player, not only on you.",
   "better_horizon.key.hidearmor": "Show or hide armour",
   "better_horizon.module.easyshulkerboxes": "Easy Shulker Boxes",
-  "better_horizon.module.easyshulkerboxes.tooltip": "Right-click a shulker box in the inventory with a stack to put it in, or with nothing to take its last stack out (port of Easy Shulker Boxes by Fuzs, MPL-2.0)."
+  "better_horizon.module.easyshulkerboxes.tooltip": "Right-click a shulker box in the inventory with a stack to put it in, or with nothing to take its last stack out (port of Easy Shulker Boxes by Fuzs, MPL-2.0).",
+  "better_horizon.module.smoothswapping": "Smooth Swapping",
+  "better_horizon.module.smoothswapping.tooltip": "Stacks glide between the slots of a container instead of jumping (port of Smooth Swapping by Schauweg and Riflusso, LGPL-3.0).",
+  "better_horizon.module.clickthrough": "ClickThrough",
+  "better_horizon.module.clickthrough.tooltip": "Right-click a wall sign or an item frame on a chest or another container to open the container; sneak to use the sign or frame (port of ClickThrough Plus by cassiancc, MIT)."
 }

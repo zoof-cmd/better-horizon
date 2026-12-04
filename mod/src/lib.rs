@@ -7,6 +7,7 @@
 use mod_api::*;
 
 mod bundlegui;
+mod clickthrough;
 mod disable_front_camera;
 mod easyshulkerboxes;
 mod fallingtree;
@@ -17,6 +18,7 @@ mod rightclickharvest;
 mod shearablevines;
 mod shulkerboxtooltip;
 mod smooth_steps;
+mod smoothswapping;
 mod universalbonemeal;
 
 const MOD_ID: &str = "better_horizon";
@@ -35,6 +37,8 @@ const MODULES: &[(&str, bool)] = &[
     ("bundlegui", true),
     ("hidearmor", true),
     ("easyshulkerboxes", true),
+    ("smoothswapping", true),
+    ("clickthrough", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -76,7 +80,12 @@ impl Hooks for Mod {
                 return Flow::Cancel;
             }
         }
-        Flow::Continue
+        // The module reads its own toggle (on both sides, so the prediction agrees).
+        clickthrough::use_item_on_block(host, event)
+    }
+
+    fn entity_interact(&self, host: HostSide, event: &mut EntityInteractEvent<'_>) -> Option<InteractionResult> {
+        clickthrough::entity_interact(host, event)
     }
 
     fn bonemeal(&self, host: HostSide, event: &mut BonemealEvent<'_>) -> Flow {
@@ -93,7 +102,12 @@ impl Hooks for Mod {
     }
 
     fn screen_render_post(&self, host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
-        bundlegui::screen_render_post(host, event);
+        // The bundle window replaces the inventory's drawing: no slot animation over it.
+        if let Flow::Cancel = bundlegui::screen_render_pre(host) {
+            bundlegui::screen_render_post(host, event);
+        } else if on(host.setting(MOD_ID, "smoothswapping")) {
+            smoothswapping::screen_render_post(host, event);
+        }
     }
 
     fn container_mouse_input_pre(

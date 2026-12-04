@@ -37,5 +37,9 @@
   "better_horizon.hidearmor.others.tooltip": "Скрывать выбранные части у всех игроков, а не только у вас.",
   "better_horizon.key.hidearmor": "Показать или скрыть броню",
   "better_horizon.module.easyshulkerboxes": "Шалкеры в инвентаре",
-  "better_horizon.module.easyshulkerboxes.tooltip": "ПКМ стаком по шалкеру в инвентаре кладёт стак внутрь, ПКМ пустым курсором достаёт последний стак (порт Easy Shulker Boxes от Fuzs, MPL-2.0)."
+  "better_horizon.module.easyshulkerboxes.tooltip": "ПКМ стаком по шалкеру в инвентаре кладёт стак внутрь, ПКМ пустым курсором достаёт последний стак (порт Easy Shulker Boxes от Fuzs, MPL-2.0).",
+  "better_horizon.module.smoothswapping": "Плавный перенос",
+  "better_horizon.module.smoothswapping.tooltip": "Стаки плавно перелетают между слотами контейнера, а не прыгают (порт Smooth Swapping от Schauweg и Riflusso, LGPL-3.0).",
+  "better_horizon.module.clickthrough": "Клик сквозь табличку",
+  "better_horizon.module.clickthrough.tooltip": "ПКМ по табличке или рамке на сундуке или другом контейнере открывает контейнер; присядьте, чтобы использовать саму табличку или рамку (порт ClickThrough Plus от cassiancc, MIT)."
 }

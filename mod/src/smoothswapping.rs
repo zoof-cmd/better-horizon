@@ -28,9 +28,8 @@ struct Animation {
 }
 
 struct State {
-    // TODO(api): MenuRef is not known to implement PartialEq here, so the documented
-    // slot-count fallback is used; a different menu with the same size is not detected.
-    menu_slots: Option<usize>,
+    /// The menu the snapshot is of: another menu starts afresh.
+    menu: Option<MenuRef>,
     slots: Vec<Option<ItemStack>>,
     carried: Option<ItemStack>,
     animations: Vec<Animation>,
@@ -39,7 +38,7 @@ struct State {
 impl State {
     const fn new() -> Self {
         Self {
-            menu_slots: None,
+            menu: None,
             slots: Vec::new(),
             carried: None,
             animations: Vec::new(),
@@ -108,8 +107,8 @@ pub fn screen_render_post(host: &dyn ClientHost, event: &mut ScreenRenderPostEve
     };
 
     if let Ok(mut state) = STATE.lock() {
-        if state.menu_slots != Some(count) || state.slots.len() != count {
-            state.menu_slots = Some(count);
+        if state.menu != Some(menu) || state.slots.len() != count {
+            state.menu = Some(menu);
             state.slots = current.slots;
             state.carried = current.carried;
             state.animations.clear();
