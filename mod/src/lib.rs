@@ -10,6 +10,7 @@ mod disable_front_camera;
 mod easy_freecam;
 mod fallingtree;
 mod flyspeed;
+mod invmove;
 mod rightclickharvest;
 mod shearablevines;
 mod shulkerboxtooltip;
@@ -29,6 +30,7 @@ const MODULES: &[(&str, bool)] = &[
     ("shulkerboxtooltip", true),
     ("easy_freecam", true),
     ("smooth_steps", true),
+    ("invmove", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -115,6 +117,10 @@ impl Hooks for Mod {
     }
 
     fn movement_input(&self, host: &dyn ClientHost, event: &mut MovementInputEvent) {
+        if on(host.setting(MOD_ID, "invmove")) {
+            invmove::movement_input(host, event);
+        }
+        // A free camera takes whatever movement there is, last.
         easy_freecam::movement_input(host, event);
     }
 

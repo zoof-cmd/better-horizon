@@ -14,6 +14,7 @@ the original licence and author stay with the module.
 | shulkerboxtooltip | [ShulkerBoxTooltip](https://github.com/MisterPeModder/ShulkerBoxTooltip) 5.4.2+26.3 | MisterPeModder | MIT | `src/shulkerboxtooltip.rs` |
 | easy_freecam | [Easy Freecam](https://github.com/Elpu7/easy-freecam) 2.0+26.3 | Elpu7 | MIT | `src/easy_freecam.rs` |
 | smooth_steps | [Smooth Steps](https://modrinth.com/mod/smooth-steps) 1.2.1 | Countered! | MIT | `src/smooth_steps.rs` |
+| invmove | [InvMove](https://github.com/PieKing1215/InvMove) 0.9.6 | PieKing1215 | LGPL-3.0-only (the module file stays LGPL-3.0-only) | `src/invmove.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 

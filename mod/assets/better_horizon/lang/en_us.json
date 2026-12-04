@@ -17,5 +17,7 @@
   "better_horizon.module.easy_freecam.tooltip": "A key (F6 by default) frees the camera: fly it with the movement keys while you stay in place (port of Easy Freecam by Elpu7, MIT).",
   "better_horizon.key.freecam": "Toggle freecam",
   "better_horizon.module.smooth_steps": "Smooth Steps",
-  "better_horizon.module.smooth_steps.tooltip": "The camera glides up stairs and slabs instead of jumping (port of Smooth Steps by Countered!, MIT)."
+  "better_horizon.module.smooth_steps.tooltip": "The camera glides up stairs and slabs instead of jumping (port of Smooth Steps by Countered!, MIT).",
+  "better_horizon.module.invmove": "Inventory Move",
+  "better_horizon.module.invmove.tooltip": "Walk with WASD while an inventory or a container is open; not in the anvil or the creative inventory (port of InvMove by PieKing1215, LGPL-3.0)."
 }

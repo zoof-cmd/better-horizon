@@ -17,5 +17,7 @@
   "better_horizon.module.easy_freecam.tooltip": "Клавиша (по умолчанию F6) отцепляет камеру: летайте ею клавишами движения, пока игрок стоит на месте (порт Easy Freecam от Elpu7, MIT).",
   "better_horizon.key.freecam": "Свободная камера",
   "better_horizon.module.smooth_steps": "Плавные ступеньки",
-  "better_horizon.module.smooth_steps.tooltip": "Камера плавно поднимается по ступенькам и плитам, без рывка (порт Smooth Steps от Countered!, MIT)."
+  "better_horizon.module.smooth_steps.tooltip": "Камера плавно поднимается по ступенькам и плитам, без рывка (порт Smooth Steps от Countered!, MIT).",
+  "better_horizon.module.invmove": "Ходьба в инвентаре",
+  "better_horizon.module.invmove.tooltip": "Ходите на WASD с открытым инвентарём или контейнером; кроме наковальни и творческого инвентаря (порт InvMove от PieKing1215, LGPL-3.0)."
 }
