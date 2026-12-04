@@ -10,7 +10,7 @@ the original licence and author stay with the module.
 | universalbonemeal | [Universal Bone Meal](https://github.com/Fuzss/universal-bone-meal) 26.3.1 | Fuzs | MPL-2.0 (the module file stays MPL-2.0) | `src/universalbonemeal.rs` |
 | fallingtree | [FallingTree](https://github.com/RakambdaOrg/FallingTree) 25 | Rakambda | LGPL-3.0 (the module file stays LGPL-3.0) | `src/fallingtree.rs` |
 | disable_front_camera | Disable Front Camera 1.2.22 (no source repository published) | DrHirsch | MIT | `src/disable_front_camera.rs` |
-| flyspeed | [Flyspeed](https://modrinth.com/mod/flightspeed) 2.0.1 | 1Hue, Limited, Polished | MIT | `src/flyspeed.rs` |
+| flyspeed | [Flyspeed](https://modrinth.com/mod/flightspeed) 2.0.1 | 1Hue, Limited, Polished | MIT per fabric.mod.json; the jar's licence file (LICENSE-flyspeed) is CC0-1.0 | `src/flyspeed.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 
