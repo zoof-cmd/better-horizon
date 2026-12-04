@@ -95,7 +95,7 @@ fn server_action(server: &mut dyn ServerHost, player: PlayerRef, action: &Bundle
     if server.setting(crate::MOD_ID, "bundlegui").as_deref() == Some("false") {
         return;
     }
-    let Some(uuid) = player.uuid(&*server) else { return };
+    let uuid = player.uuid();
     let Some(slot) = player_slot(action.slot.0) else { return };
     // Only the player's own inventory menu: its cursor is the one the client sees.
     let Some(menu) = player.container_menu(&*server) else { return };
@@ -300,7 +300,12 @@ fn live(client: &dyn ClientHost) -> Option<(Window, MenuRef)> {
 /// The bundle's stacks, front first, from its `minecraft:bundle_contents`.
 fn contents(client: &dyn ClientHost, menu: MenuRef, slot: usize) -> Option<Vec<ItemStack>> {
     let bundle = menu.slot(client, slot)??;
-    let list = bundle.components()?.as_nbt().get("minecraft:bundle_contents")?;
+    let list = bundle
+        .components()?
+        .as_nbt()
+        .iter()
+        .find(|(key, _)| key.to_string_lossy() == "minecraft:bundle_contents")
+        .map(|(_, tag)| tag)?;
     let Tag::List(entries) = list else { return None };
     let mut stacks = Vec::new();
     for entry in entries {
