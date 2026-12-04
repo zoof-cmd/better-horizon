@@ -6,6 +6,7 @@
 //! toggle is on.
 use mod_api::*;
 
+mod bundlegui;
 mod disable_front_camera;
 mod fallingtree;
 mod flyspeed;
@@ -29,6 +30,7 @@ const MODULES: &[(&str, bool)] = &[
     ("shulkerboxtooltip", true),
     ("smooth_steps", true),
     ("invmove", true),
+    ("bundlegui", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -55,6 +57,7 @@ impl Hooks for Mod {
             let _ = r.register_setting(spec);
         }
         shearablevines::register(r, cx);
+        bundlegui::register(r, cx);
     }
 
     fn use_item_on_block(&self, mut host: HostSide, event: &mut UseItemOnBlockEvent<'_>) -> Flow {
@@ -76,6 +79,15 @@ impl Hooks for Mod {
             return Flow::Continue;
         }
         universalbonemeal::bonemeal(host, event)
+    }
+
+    // Only windows bundlegui opened answer, so these need no toggle check.
+    fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut MenuClickedEvent) {
+        bundlegui::menu_clicked(host, event);
+    }
+
+    fn menu_closed(&self, host: &mut dyn ServerHost, event: &mut MenuClosedEvent) {
+        bundlegui::menu_closed(host, event);
     }
 
     fn break_block(&self, host: &mut dyn ServerHost, event: &mut BreakBlockEvent<'_>) -> Flow {
