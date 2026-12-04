@@ -18,5 +18,22 @@
   "better_horizon.module.invmove": "Ходьба в инвентаре",
   "better_horizon.module.invmove.tooltip": "Ходите на WASD с открытым инвентарём или контейнером; кроме наковальни и творческого инвентаря (порт InvMove от PieKing1215, LGPL-3.0).",
   "better_horizon.module.bundlegui": "Окно мешка",
-  "better_horizon.module.bundlegui.tooltip": "Присядьте и нажмите ПКМ с мешком: откроется его окно. Клик по стаку берёт его на курсор, клик по панели со стаком на курсоре кладёт его в мешок, Shift-клик отправляет в инвентарь (порт BundleGui от BoboTweaks, MIT)."
+  "better_horizon.module.bundlegui.tooltip": "Присядьте и нажмите ПКМ с мешком: откроется его окно. Клик по стаку берёт его на курсор, клик по панели со стаком на курсоре кладёт его в мешок, Shift-клик отправляет в инвентарь (порт BundleGui от BoboTweaks, MIT).",
+  "better_horizon.module.hidearmor": "Скрыть броню",
+  "better_horizon.module.hidearmor.tooltip": "Ваша броня не рисуется; какие части — выбирается ниже, клавиша (задаётся в «Управлении») возвращает её (порт Hide Your Armor от G10W5, MIT).",
+  "better_horizon.hidearmor.helmet": "Скрыть шлем",
+  "better_horizon.hidearmor.helmet.tooltip": "Также головы и блоки на голове.",
+  "better_horizon.hidearmor.chestplate": "Скрыть нагрудник",
+  "better_horizon.hidearmor.chestplate.tooltip": "Скрыть нагрудник.",
+  "better_horizon.hidearmor.leggings": "Скрыть поножи",
+  "better_horizon.hidearmor.leggings.tooltip": "Скрыть поножи.",
+  "better_horizon.hidearmor.boots": "Скрыть ботинки",
+  "better_horizon.hidearmor.boots.tooltip": "Скрыть ботинки.",
+  "better_horizon.hidearmor.elytra": "Скрыть элитры",
+  "better_horizon.hidearmor.elytra.tooltip": "Скрыть элитры.",
+  "better_horizon.hidearmor.offhand": "Скрыть левую руку",
+  "better_horizon.hidearmor.offhand.tooltip": "Скрыть предмет во второй руке, например щит.",
+  "better_horizon.hidearmor.others": "И у других игроков",
+  "better_horizon.hidearmor.others.tooltip": "Скрывать выбранные части у всех игроков, а не только у вас.",
+  "better_horizon.key.hidearmor": "Показать или скрыть броню"
 }

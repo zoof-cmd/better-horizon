@@ -18,5 +18,22 @@
   "better_horizon.module.invmove": "Inventory Move",
   "better_horizon.module.invmove.tooltip": "Walk with WASD while an inventory or a container is open; not in the anvil or the creative inventory (port of InvMove by PieKing1215, LGPL-3.0).",
   "better_horizon.module.bundlegui": "Bundle Window",
-  "better_horizon.module.bundlegui.tooltip": "Sneak and right-click with a bundle to open its window: click a stack to take it, click the panel with a stack on the cursor to put it in, Shift-click to send it to the inventory (port of BundleGui by BoboTweaks, MIT)."
+  "better_horizon.module.bundlegui.tooltip": "Sneak and right-click with a bundle to open its window: click a stack to take it, click the panel with a stack on the cursor to put it in, Shift-click to send it to the inventory (port of BundleGui by BoboTweaks, MIT).",
+  "better_horizon.module.hidearmor": "Hide Your Armor",
+  "better_horizon.module.hidearmor.tooltip": "Your armour is not drawn; the pieces are chosen below, and a key (set it in Controls) shows it again (port of Hide Your Armor by G10W5, MIT).",
+  "better_horizon.hidearmor.helmet": "Hide helmet",
+  "better_horizon.hidearmor.helmet.tooltip": "Also skulls and blocks worn on the head.",
+  "better_horizon.hidearmor.chestplate": "Hide chestplate",
+  "better_horizon.hidearmor.chestplate.tooltip": "Hide the chestplate.",
+  "better_horizon.hidearmor.leggings": "Hide leggings",
+  "better_horizon.hidearmor.leggings.tooltip": "Hide the leggings.",
+  "better_horizon.hidearmor.boots": "Hide boots",
+  "better_horizon.hidearmor.boots.tooltip": "Hide the boots.",
+  "better_horizon.hidearmor.elytra": "Hide elytra",
+  "better_horizon.hidearmor.elytra.tooltip": "Hide the elytra.",
+  "better_horizon.hidearmor.offhand": "Hide off-hand item",
+  "better_horizon.hidearmor.offhand.tooltip": "Hide what the off hand holds, such as a shield.",
+  "better_horizon.hidearmor.others": "Other players too",
+  "better_horizon.hidearmor.others.tooltip": "Hide the chosen pieces on every player, not only on you.",
+  "better_horizon.key.hidearmor": "Show or hide armour"
 }

@@ -9,6 +9,7 @@ use mod_api::*;
 mod bundlegui;
 mod disable_front_camera;
 mod fallingtree;
+mod hidearmor;
 mod flyspeed;
 mod invmove;
 mod rightclickharvest;
@@ -31,6 +32,7 @@ const MODULES: &[(&str, bool)] = &[
     ("smooth_steps", true),
     ("invmove", true),
     ("bundlegui", true),
+    ("hidearmor", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -58,6 +60,7 @@ impl Hooks for Mod {
         }
         shearablevines::register(r, cx);
         bundlegui::register(r, cx);
+        hidearmor::register(r, cx);
     }
 
     fn use_item_on_block(&self, mut host: HostSide, event: &mut UseItemOnBlockEvent<'_>) -> Flow {
@@ -99,6 +102,12 @@ impl Hooks for Mod {
         bundlegui::container_mouse_input_pre(host, event)
     }
 
+    fn render_worn_equipment(&self, host: &dyn ClientHost, event: &mut RenderWornEquipmentEvent<'_>) {
+        if on(host.setting(MOD_ID, "hidearmor")) {
+            hidearmor::render_worn_equipment(host, event);
+        }
+    }
+
     fn screen_closing(&self, _host: &dyn ClientHost, _event: &mut ScreenClosingEvent<'_>) {
         bundlegui::screen_closing();
     }
@@ -124,6 +133,9 @@ impl Hooks for Mod {
             flyspeed::forget();
         }
         bundlegui::client_tick_post(host);
+        if on(host.setting(MOD_ID, "hidearmor")) {
+            hidearmor::client_tick_post(host);
+        }
     }
 
     fn camera_pose(&self, host: &dyn ClientHost, event: &mut CameraPoseEvent<'_>) {
