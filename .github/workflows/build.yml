@@ -208,5 +208,12 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/*.hmod --clobber
           else
-            gh release create "$TAG" dist/*.hmod --verify-tag --title "$TAG" --notes "better_horizon $TAG"
+            # A tag with a suffix (v0.1.0-test.1) is a test build: a pre-release.
+            pre=()
+            case "$TAG" in *-*) pre=(--prerelease) ;; esac
+            notes="Better Horizon $TAG, built by CI from ${GITHUB_SHA::7}.
+          Install: Mods > Add from GitHub > https://github.com/$GH_REPO/releases/tag/$TAG, then Build.
+          The Horizon commit this package builds against is [native] horizon in its horizon-mod.toml.
+          Original authors and licences: NOTICE.md and the LICENSE-* files."
+            gh release create "$TAG" dist/*.hmod --verify-tag "${pre[@]}" --title "Better Horizon $TAG" --notes "$notes"
           fi
