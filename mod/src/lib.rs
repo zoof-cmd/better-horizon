@@ -8,11 +8,16 @@ use mod_api::*;
 
 mod rightclickharvest;
 mod shearablevines;
+mod universalbonemeal;
 
 const MOD_ID: &str = "better_horizon";
 
 /// Every module: its settings key (also the toggle's translation key suffix) and default.
-const MODULES: &[(&str, bool)] = &[("shearablevines", true), ("rightclickharvest", true)];
+const MODULES: &[(&str, bool)] = &[
+    ("shearablevines", true),
+    ("rightclickharvest", true),
+    ("universalbonemeal", true),
+];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
 fn enabled(host: &HostSide, key: &str) -> bool {
@@ -49,5 +54,12 @@ impl Hooks for Mod {
             }
         }
         Flow::Continue
+    }
+
+    fn bonemeal(&self, host: HostSide, event: &mut BonemealEvent<'_>) -> Flow {
+        if !enabled(&host, "universalbonemeal") {
+            return Flow::Continue;
+        }
+        universalbonemeal::bonemeal(host, event)
     }
 }
