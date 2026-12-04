@@ -52,8 +52,8 @@ fn decode_sheared(compound: &Compound) -> Result<Vec<[i32; 3]>, AttachmentError>
         _ => return Ok(Vec::new()),
     };
     let mut positions = Vec::with_capacity(flat.len() / 3);
-    for &[x, y, z] in flat.chunks_exact(3) {
-        positions.push([x, y, z]);
+    for xyz in flat.chunks_exact(3) {
+        positions.push([xyz[0], xyz[1], xyz[2]]);
     }
     Ok(positions)
 }
