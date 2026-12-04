@@ -13,8 +13,9 @@
 //! - every click moves a whole stack (no half stacks, no dragging);
 //! - a plain right-click with a bundle stays vanilla.
 //!
-//! The bundle in the player's hand is the only truth: the window is a picture of it,
-//! redrawn after each move, so nothing can be duplicated through it.
+//! The bundle in the player's hand is the only truth: the window is a picture of it, redrawn
+//! after each move. Every move is one Horizon transaction over the game's own bundle handler
+//! (`BundleItems`, vanilla's weight rules) and the inventory slots: all of it or nothing.
 
 use std::sync::Mutex;
 
@@ -46,35 +47,54 @@ fn find(player: u128, window: i32) -> Option<Open> {
     OPEN.lock().ok()?.iter().copied().find(|o| o.player == player && o.window == window)
 }
 
-/// The bundle's stacks, front first, as the window's own slots.
-fn menu_items(server: &dyn ServerHost, bundle: &ItemStack, rows: u8) -> Vec<Option<ItemStack>> {
-    let mut items = server.item_bundle_slots(bundle).unwrap_or_default();
+/// The bundle in the player's hand, through the game's bundle handler.
+fn bundle(player: u128, hand: Hand) -> BundleItems {
+    BundleItems::new(ItemPlace::PlayerHand { player, hand })
+}
+
+/// Whether the player holds a bundle in `hand` (the handler has no slots for anything else).
+fn holds_bundle(server: &mut dyn ServerHost, player: u128, hand: Hand) -> bool {
+    bundle(player, hand).size(server) > 0
+}
+
+/// The bundle's stacks, front first.
+fn contents(server: &mut dyn ServerHost, player: u128, hand: Hand) -> Vec<ItemStack> {
+    let handler = bundle(player, hand);
+    let mut stacks = Vec::new();
+    for index in 0..handler.size(server) {
+        let amount = handler.amount(server, index);
+        if let Some(stack) = handler.resource(server, index).and_then(|r| r.to_stack(amount)) {
+            stacks.push(stack);
+        }
+    }
+    stacks
+}
+
+fn title(server: &mut dyn ServerHost, player: u128, hand: Hand) -> Text {
+    let held = ItemPlace::PlayerHand { player, hand }.stack(server);
+    held.as_ref()
+        .and_then(|stack| stack.display_name(&*server))
+        .unwrap_or_else(|| {
+            let id = held.map_or_else(|| "minecraft:bundle".to_owned(), |s| s.item().id(&*server));
+            Text::translate(format!("item.{}", id.replace(':', ".")), Vec::new())
+        })
+}
+
+fn menu_items(stacks: Vec<ItemStack>, rows: u8) -> Vec<Option<ItemStack>> {
+    let mut items: Vec<Option<ItemStack>> = stacks.into_iter().map(Some).collect();
     items.resize(usize::from(rows) * 9, None);
     items
 }
 
-fn title(server: &dyn ServerHost, bundle: &ItemStack) -> Text {
-    bundle.display_name(server).unwrap_or_else(|| {
-        let id = bundle.item().id(server).replace(':', ".");
-        Text::translate(format!("item.{id}"), Vec::new())
-    })
-}
-
 /// Opens (or, with `InPlace`, reshapes) the window for the bundle in `hand`.
-fn open(
-    server: &mut dyn ServerHost,
-    player: u128,
-    hand: Hand,
-    bundle: &ItemStack,
-    replace: MenuReplace,
-) -> bool {
-    let len = server.item_bundle_slots(bundle).map_or(0, |s| s.len());
-    let rows = rows_for(len);
-    let items = menu_items(server, bundle, rows);
-    let name = title(server, bundle);
+fn open(server: &mut dyn ServerHost, player: u128, hand: Hand, replace: MenuReplace) -> bool {
+    let stacks = contents(server, player, hand);
+    let rows = rows_for(stacks.len());
+    let name = title(server, player, hand);
     // The lock is never held across a host call: closing the old window runs `menu_closed`.
     forget(player);
-    let Ok(Some(window)) = server.open_menu(player, rows, name, items, replace) else {
+    let Ok(Some(window)) = server.open_menu(player, rows, name, menu_items(stacks, rows), replace)
+    else {
         return false;
     };
     if let Ok(mut open) = OPEN.lock() {
@@ -84,32 +104,33 @@ fn open(
 }
 
 /// Redraws the window after the bundle changed; reshapes it when its rows no longer fit.
-fn refresh(server: &mut dyn ServerHost, at: Open, bundle: &ItemStack) {
-    let len = server.item_bundle_slots(bundle).map_or(0, |s| s.len());
-    if rows_for(len) != at.rows {
-        open(server, at.player, at.hand, bundle, MenuReplace::InPlace);
+fn refresh(server: &mut dyn ServerHost, at: Open) {
+    let stacks = contents(server, at.player, at.hand);
+    if rows_for(stacks.len()) != at.rows {
+        open(server, at.player, at.hand, MenuReplace::InPlace);
     } else {
-        let items = menu_items(server, bundle, at.rows);
-        let _ = server.menu_set_items(at.player, at.window, items);
+        let _ = server.menu_set_items(at.player, at.window, menu_items(stacks, at.rows));
     }
 }
 
 /// Sneak + right-click with a bundle (tag `minecraft:bundles`) opens the window.
 pub struct BundlePart;
 
+#[mod_api::horizon_part]
 impl ItemPart for BundlePart {
     fn use_item(&self, host: HostSide, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
         let HostSide::Server(server) = host else { return None };
         if server.setting(crate::MOD_ID, "bundlegui").as_deref() == Some("false") {
             return None;
         }
-        let player = server.players().player(event.player)?;
+        let player = server.player(event.player)?;
         if player.entity().is_shift_key_down(&*server) != Some(true) {
             return None; // a plain right-click empties the bundle as in vanilla
         }
-        server.item_bundle_slots(event.stack)?;
-        let bundle = event.stack.clone();
-        open(&mut *server, event.player, event.hand, &bundle, MenuReplace::CloseFirst)
+        if !holds_bundle(&mut *server, event.player, event.hand) {
+            return None;
+        }
+        open(&mut *server, event.player, event.hand, MenuReplace::CloseFirst)
             .then_some(InteractionResult::Consume)
     }
 }
@@ -131,136 +152,102 @@ fn inventory_slot(slot: i32, rows: u8) -> Option<u32> {
 
 pub fn menu_clicked(server: &mut dyn ServerHost, event: &mut MenuClickedEvent) {
     let Some(at) = find(event.uuid, event.window) else { return };
-    let Some(player) = server.players().player(at.player) else { return };
-    let Some(living) = server.living(player.entity()) else { return };
-    let bundle = match living.hand_item(&*server, at.hand) {
-        Some(stack) if server.item_bundle_slots(&stack).is_some() => stack,
+    if !holds_bundle(server, at.player, at.hand) {
         // The bundle left the hand: the window shows nothing real any more.
-        _ => {
-            forget(at.player);
-            server.close_menu(at.player);
-            return;
-        }
-    };
-    let own = i32::from(at.rows) * 9;
-    let changed = if (0..own).contains(&event.slot) {
-        take(server, player, &bundle, event.slot as usize)
-    } else if let Some(slot) = inventory_slot(event.slot, at.rows) {
-        put(server, player, at.hand, &bundle, slot)
-    } else {
-        None
-    };
-    let Some(bundle) = changed else { return };
-    if !matches!(living.set_hand_item(&mut *server, at.hand, Some(bundle.clone())), Ok(true)) {
+        forget(at.player);
+        server.close_menu(at.player);
         return;
     }
-    refresh(server, at, &bundle);
+    let own = i32::from(at.rows) * 9;
+    let moved = if (0..own).contains(&event.slot) {
+        take(server, at, event.slot as usize)
+    } else if let Some(slot) = inventory_slot(event.slot, at.rows) {
+        put(server, at, slot)
+    } else {
+        false
+    };
+    if moved {
+        refresh(server, at);
+    }
 }
 
-/// Takes the bundle's stack `index` into the player's inventory. Gives the new bundle, or
-/// None when nothing moved (no room, or no such stack). Writes the inventory itself.
-fn take(server: &mut dyn ServerHost, player: PlayerRef, bundle: &ItemStack, index: usize) -> Option<ItemStack> {
-    let count = server.item_bundle_slots(bundle)?.len();
-    if index >= count {
-        return None;
-    }
-    // Extract takes only the front stack: lift the ones before `index`, then put them back.
-    let mut rest = bundle.clone();
-    let mut lifted = Vec::new();
-    for _ in 0..index {
-        let (Some(stack), next) = server.item_bundle_extract(&rest, 0, u32::MAX)? else { return None };
-        lifted.push(stack);
-        rest = next;
-    }
-    let (Some(wanted), mut rest) = server.item_bundle_extract(&rest, 0, u32::MAX)? else { return None };
-    for stack in lifted.into_iter().rev() {
-        let (went, next) = server.item_bundle_insert_slot(&rest, 0, &stack)?;
-        if went != stack.count() {
-            return None; // could not rebuild the bundle exactly: change nothing
-        }
-        rest = next;
-    }
-    give(server, player, wanted)?;
-    Some(rest)
+/// Takes the bundle's stack `index` into the inventory, in one transaction. The handler gives
+/// out only the front stack, so the ones before `index` are lifted and put back in order.
+fn take(server: &mut dyn ServerHost, at: Open, index: usize) -> bool {
+    let stacks = contents(server, at.player, at.hand);
+    let Some(wanted) = stacks.get(index).cloned() else { return false };
+    let Some(plan) = plan_give(server, at.player, &wanted) else { return false };
+    let handler = bundle(at.player, at.hand);
+    server
+        .transaction(|host, tx| {
+            for stack in stacks.iter().take(index + 1) {
+                let res = ItemResource::of(stack);
+                if handler.extract(host, tx, 0, &res, stack.count()) != stack.count() {
+                    return Err(());
+                }
+            }
+            for stack in stacks.iter().take(index).rev() {
+                let res = ItemResource::of(stack);
+                if handler.insert(host, tx, 0, &res, stack.count()) != stack.count() {
+                    return Err(());
+                }
+            }
+            let res = ItemResource::of(&wanted);
+            for &(slot, amount) in &plan {
+                let place = ItemPlace::PlayerSlot { player: at.player, slot: slot as i32 };
+                if place.insert(host, tx, &res, amount) != amount {
+                    return Err(());
+                }
+            }
+            Ok(())
+        })
+        .is_ok()
 }
 
-/// Puts all of `stack` into the main inventory (0..=35): first onto equal stacks, then into
-/// empty slots. Writes only when everything fits; None (and nothing written) otherwise.
-fn give(server: &mut dyn ServerHost, player: PlayerRef, stack: ItemStack) -> Option<()> {
-    let slots = player.inventory_slots(&*server)?;
+/// Where all of `stack` fits in the main inventory (0..=35): first onto equal stacks, then
+/// into empty slots, as (slot, amount). None when it does not all fit.
+fn plan_give(server: &mut dyn ServerHost, player: u128, stack: &ItemStack) -> Option<Vec<(u32, u32)>> {
+    let slots = server.player(player)?.inventory_slots(&*server)?;
     let max = server.max_stack_size(stack.item())?.max(1);
     let mut left = stack.count();
-    let mut writes: Vec<(u32, ItemStack)> = Vec::new();
+    let mut plan = Vec::new();
     for (slot, existing) in &slots {
-        if left == 0 {
-            break;
+        if left > 0 && *slot <= 35 && existing.is_stackable_with(stack) && existing.count() < max {
+            let add = left.min(max - existing.count());
+            plan.push((*slot, add));
+            left -= add;
         }
-        if *slot > 35 || !existing.is_stackable_with(&stack) || existing.count() >= max {
-            continue;
-        }
-        let add = left.min(max - existing.count());
-        let mut grown = existing.clone();
-        grown.set_count(existing.count() + add).ok()?;
-        writes.push((*slot, grown));
-        left -= add;
     }
     for slot in 0..=35u32 {
-        if left == 0 {
-            break;
+        if left > 0 && !slots.iter().any(|(s, _)| *s == slot) {
+            let add = left.min(max);
+            plan.push((slot, add));
+            left -= add;
         }
-        if slots.iter().any(|(s, _)| *s == slot) {
-            continue;
-        }
-        let add = left.min(max);
-        let mut part = stack.clone();
-        part.set_count(add).ok()?;
-        writes.push((slot, part));
-        left -= add;
     }
-    if left > 0 {
-        return None;
-    }
-    for (slot, value) in writes {
-        player.set_inventory_slot(&mut *server, slot, Some(value)).ok()?;
-    }
-    Some(())
+    (left == 0).then_some(plan)
 }
 
-/// Puts as much of inventory slot `slot` as fits into the bundle. Gives the new bundle, or
-/// None when nothing moved. Writes the inventory slot itself.
-fn put(
-    server: &mut dyn ServerHost,
-    player: PlayerRef,
-    hand: Hand,
-    bundle: &ItemStack,
-    slot: u32,
-) -> Option<ItemStack> {
+/// Puts as much of inventory slot `slot` as the bundle takes into it, in one transaction.
+fn put(server: &mut dyn ServerHost, at: Open, slot: u32) -> bool {
+    let Some(player) = server.player(at.player) else { return false };
     // The bundle being shown cannot go into itself.
-    if hand == Hand::Main && player.selected_slot(&*server) == Some(slot as usize) {
-        return None;
+    if at.hand == Hand::Main && player.selected_slot(&*server) == Some(slot as usize) {
+        return false;
     }
-    let stack = player
-        .inventory_slots(&*server)?
-        .into_iter()
-        .find(|(s, _)| *s == slot)
-        .map(|(_, stack)| stack)?;
-    if server.item_bundle_capacity(bundle, 0, &stack) == 0 {
-        return None;
-    }
-    let (went, next) = server.item_bundle_insert_slot(bundle, 0, &stack)?;
-    if went == 0 {
-        return None;
-    }
-    let left = stack.count().saturating_sub(went);
-    let remaining = if left == 0 {
-        None
-    } else {
-        let mut rest = stack.clone();
-        rest.set_count(left).ok()?;
-        Some(rest)
-    };
-    player.set_inventory_slot(&mut *server, slot, remaining).ok()?;
-    Some(next)
+    let place = ItemPlace::PlayerSlot { player: at.player, slot: slot as i32 };
+    let Some(res) = place.resource(server) else { return false };
+    let amount = place.amount(server);
+    let handler = bundle(at.player, at.hand);
+    server
+        .transaction(|host, tx| {
+            let went = handler.insert(host, tx, 0, &res, amount);
+            if went == 0 || place.extract(host, tx, &res, went) != went {
+                return Err(());
+            }
+            Ok(())
+        })
+        .is_ok()
 }
 
 pub fn menu_closed(_server: &mut dyn ServerHost, event: &mut MenuClosedEvent) {
