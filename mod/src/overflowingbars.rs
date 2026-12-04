@@ -14,6 +14,7 @@
 use std::borrow::Cow;
 use std::sync::Mutex;
 
+use mod_api::client::hud_layout::{Blend, HeartKind};
 use mod_api::*;
 
 
