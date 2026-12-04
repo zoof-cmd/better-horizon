@@ -47,7 +47,7 @@ fn encode_sheared(positions: &Vec<[i32; 3]>) -> Result<Compound, AttachmentError
 
 fn decode_sheared(compound: &Compound) -> Result<Vec<[i32; 3]>, AttachmentError> {
     // Missing/malformed `pos` currently yields an empty mark list rather than panicking.
-    let flat = match compound.get(&JavaString::from("pos")) {
+    let flat = match compound.iter().find(|(key, _)| key.0.iter().copied().eq("pos".encode_utf16())).map(|(_, tag)| tag) {
         Some(Tag::IntArray(flat)) => flat,
         _ => return Ok(Vec::new()),
     };
@@ -105,7 +105,7 @@ pub fn use_item_on_block(host: HostSide, event: &mut UseItemOnBlockEvent<'_>) ->
 
     let dimension = click.dimension.key().to_string();
     let Some(level) = server.level(&dimension) else { return Flow::Continue };
-    let Some(block_key) = server.level_block(level, click.pos) else {
+    let Some(block_key) = level.block(&*server, click.pos) else {
         clear_sheared(server.attachments(), click.pos); // lazy cleanup when the marked block is gone
         return Flow::Continue;
     };
@@ -119,12 +119,12 @@ pub fn use_item_on_block(host: HostSide, event: &mut UseItemOnBlockEvent<'_>) ->
     // Perform lazy cleanup before phase/item filtering whenever this server hook accesses the position.
     if !matches!(&event.phase, UsePhase::ItemBeforeBlock) { return Flow::Continue; }
     let Some(stack) = click.stack else { return Flow::Continue };
-    if server.item_key(SHEARS_ITEM) != Some(stack.item()) { return Flow::Continue; }
+    if Identifier::parse(SHEARS_ITEM).ok().and_then(|id| server.item_key(&id)) != Some(stack.item()) { return Flow::Continue; }
     if is_sheared(server.attachments(), click.pos) { return Flow::Continue; }
 
     let at = block_center(click.pos);
 
-    let _ = server.level_play_sound(level, SOUND_CROP, at, SoundSource::Blocks, 1.0, 1.0);
+    let _ = level.play_sound(&mut *server, SOUND_CROP, at, SoundSource::Blocks, 1.0, 1.0);
 
     let slot = match &click.hand {
         Hand::Main => EquipmentSlot::MainHand,
@@ -132,13 +132,13 @@ pub fn use_item_on_block(host: HostSide, event: &mut UseItemOnBlockEvent<'_>) ->
     };
     if let Some(player) = server.player(click.player) {
         if let Some(living) = server.living(player.entity()) {
-            let _ = server.living_hurt_and_break(living, slot, 1);
+            let _ = living.hurt_and_break(&mut *server, slot, 1);
         }
     }
 
     let source_entity = server.player(click.player).map(|player| player.entity());
     let context = GameEventContext { source_entity, affected_state: None };
-    let _ = server.level_game_event(level, GAME_EVENT_BLOCK_CHANGE, at, context);
+    let _ = level.game_event(&mut *server, GAME_EVENT_BLOCK_CHANGE, at, context);
 
     mark_sheared(server.attachments(), click.pos);
     // No advancement call: upstream `ITEM_USED_ON_BLOCK` is skipped because this API has no advancement support.
