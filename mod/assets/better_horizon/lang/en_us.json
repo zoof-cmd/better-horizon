@@ -41,5 +41,7 @@
   "better_horizon.module.smoothswapping": "Smooth Swapping",
   "better_horizon.module.smoothswapping.tooltip": "Stacks glide between the slots of a container instead of jumping (port of Smooth Swapping by Schauweg and Riflusso, LGPL-3.0).",
   "better_horizon.module.clickthrough": "ClickThrough",
-  "better_horizon.module.clickthrough.tooltip": "Right-click a wall sign or an item frame on a chest or another container to open the container; sneak to use the sign or frame (port of ClickThrough Plus by cassiancc, MIT)."
+  "better_horizon.module.clickthrough.tooltip": "Right-click a wall sign or an item frame on a chest or another container to open the container; sneak to use the sign or frame (port of ClickThrough Plus by cassiancc, MIT).",
+  "better_horizon.module.visuality": "Visuality",
+  "better_horizon.module.visuality.tooltip": "Amethyst buds and clusters sparkle, souls rise from soul sand and soil (port of Visuality by PinkGoosik, MIT; vanilla particles)."
 }

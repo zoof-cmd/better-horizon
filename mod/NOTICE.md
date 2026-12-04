@@ -19,6 +19,7 @@ the original licence and author stay with the module.
 | easyshulkerboxes | [Easy Shulker Boxes](https://github.com/Fuzss/easy-shulker-boxes) 26.3.3 | Fuzs | MPL-2.0 (the module file stays MPL-2.0) | `src/easyshulkerboxes.rs` |
 | smoothswapping | [Smooth Swapping](https://github.com/Schauweg/Smooth-Swapping) 0.9.11 | Schauweg, Riflusso | LGPL-3.0 (the module file stays LGPL-3.0-only) | `src/smoothswapping.rs` |
 | clickthrough | [ClickThrough Plus](https://github.com/cassiancc/ClickThrough-Plus) 3.6.5 | cassiancc, Giselbaer | MIT | `src/clickthrough.rs` |
+| visuality | [Visuality](https://github.com/PinkGoosik/visuality) 0.7.15 | PinkGoosik | MIT | `src/visuality.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 

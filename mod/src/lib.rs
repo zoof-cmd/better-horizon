@@ -20,6 +20,7 @@ mod shulkerboxtooltip;
 mod smooth_steps;
 mod smoothswapping;
 mod universalbonemeal;
+mod visuality;
 
 const MOD_ID: &str = "better_horizon";
 
@@ -39,6 +40,7 @@ const MODULES: &[(&str, bool)] = &[
     ("easyshulkerboxes", true),
     ("smoothswapping", true),
     ("clickthrough", true),
+    ("visuality", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -82,6 +84,11 @@ impl Hooks for Mod {
         }
         // The module reads its own toggle (on both sides, so the prediction agrees).
         clickthrough::use_item_on_block(host, event)
+    }
+
+    fn level_tick_post(&self, host: HostSide, event: &mut LevelTickPostEvent) {
+        // Client only; the module reads its own toggle.
+        visuality::level_tick_post(host, event);
     }
 
     fn entity_interact(&self, host: HostSide, event: &mut EntityInteractEvent<'_>) -> Option<InteractionResult> {
