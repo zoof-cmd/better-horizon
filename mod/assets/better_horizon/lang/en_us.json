@@ -10,5 +10,7 @@
   "better_horizon.module.disable_front_camera": "Disable Front Camera",
   "better_horizon.module.disable_front_camera.tooltip": "F5 skips the camera that looks at your face (port of Disable Front Camera by DrHirsch, MIT).",
   "better_horizon.module.flyspeed": "Fly Speed",
-  "better_horizon.module.flyspeed.tooltip": "While flying, the mouse wheel changes your flight speed (port of Flyspeed by 1Hue, Limited and Polished, MIT)."
+  "better_horizon.module.flyspeed.tooltip": "While flying, the mouse wheel changes your flight speed (port of Flyspeed by 1Hue, Limited and Polished, MIT).",
+  "better_horizon.module.shulkerboxtooltip": "Shulker Box Tooltip",
+  "better_horizon.module.shulkerboxtooltip.tooltip": "Tooltips of shulker boxes and other filled containers list what is inside (port of ShulkerBoxTooltip by MisterPeModder, MIT)."
 }

@@ -10,5 +10,7 @@
   "better_horizon.module.disable_front_camera": "Без камеры спереди",
   "better_horizon.module.disable_front_camera.tooltip": "F5 пропускает вид спереди на лицо игрока (порт Disable Front Camera от DrHirsch, MIT).",
   "better_horizon.module.flyspeed": "Скорость полёта",
-  "better_horizon.module.flyspeed.tooltip": "В полёте колесо мыши меняет скорость (порт Flyspeed от 1Hue, Limited и Polished, MIT)."
+  "better_horizon.module.flyspeed.tooltip": "В полёте колесо мыши меняет скорость (порт Flyspeed от 1Hue, Limited и Polished, MIT).",
+  "better_horizon.module.shulkerboxtooltip": "Содержимое шалкера",
+  "better_horizon.module.shulkerboxtooltip.tooltip": "Подсказка шалкера и других заполненных контейнеров показывает, что внутри (порт ShulkerBoxTooltip от MisterPeModder, MIT)."
 }
