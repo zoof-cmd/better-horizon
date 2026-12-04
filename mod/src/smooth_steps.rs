@@ -34,6 +34,8 @@ use core::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::Instant;
 
+use mod_api::*;
+
 /// How fast the smoothed height chases the real one, per second (a larger value snaps sooner).
 const CHASE: f64 = 15.0;
 /// The largest rise still treated as a step. Above it a jump or a teleport happened: the
