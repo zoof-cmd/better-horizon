@@ -16,6 +16,7 @@ the original licence and author stay with the module.
 | invmove | [InvMove](https://github.com/PieKing1215/InvMove) 0.9.6 | PieKing1215 | LGPL-3.0-only (the module file stays LGPL-3.0-only) | `src/invmove.rs` |
 | bundlegui | BundleGui 1.0.0 (no source link in the jar) | BoboTweaks | MIT (code and the textures in `assets/better_horizon/textures/gui/sprites/bundlegui/`) | `src/bundlegui.rs` |
 | hidearmor | Hide Your Armor 1.7.1 | G10W5 | MIT per fabric.mod.json; the jar LICENSE file is CC0 | `src/hidearmor.rs` |
+| easyshulkerboxes | [Easy Shulker Boxes](https://github.com/Fuzss/easy-shulker-boxes) 26.3.3 | Fuzs | MPL-2.0 (the module file stays MPL-2.0) | `src/easyshulkerboxes.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 

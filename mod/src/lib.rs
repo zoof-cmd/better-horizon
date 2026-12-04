@@ -8,6 +8,7 @@ use mod_api::*;
 
 mod bundlegui;
 mod disable_front_camera;
+mod easyshulkerboxes;
 mod fallingtree;
 mod hidearmor;
 mod flyspeed;
@@ -33,6 +34,7 @@ const MODULES: &[(&str, bool)] = &[
     ("invmove", true),
     ("bundlegui", true),
     ("hidearmor", true),
+    ("easyshulkerboxes", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -100,6 +102,14 @@ impl Hooks for Mod {
         event: &mut ContainerMouseInputPreEvent,
     ) -> Flow {
         bundlegui::container_mouse_input_pre(host, event)
+    }
+
+    fn item_stacked_on_other(
+        &self,
+        context: &dyn LoopContext,
+        event: &mut ItemStackedOnOtherEvent<'_, '_>,
+    ) -> Flow {
+        easyshulkerboxes::item_stacked_on_other(context, event)
     }
 
     fn render_worn_equipment(&self, host: &dyn ClientHost, event: &mut RenderWornEquipmentEvent<'_>) {

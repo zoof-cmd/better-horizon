@@ -35,5 +35,7 @@
   "better_horizon.hidearmor.offhand.tooltip": "Hide what the off hand holds, such as a shield.",
   "better_horizon.hidearmor.others": "Other players too",
   "better_horizon.hidearmor.others.tooltip": "Hide the chosen pieces on every player, not only on you.",
-  "better_horizon.key.hidearmor": "Show or hide armour"
+  "better_horizon.key.hidearmor": "Show or hide armour",
+  "better_horizon.module.easyshulkerboxes": "Easy Shulker Boxes",
+  "better_horizon.module.easyshulkerboxes.tooltip": "Right-click a shulker box in the inventory with a stack to put it in, or with nothing to take its last stack out (port of Easy Shulker Boxes by Fuzs, MPL-2.0)."
 }

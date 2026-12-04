@@ -35,5 +35,7 @@
   "better_horizon.hidearmor.offhand.tooltip": "Скрыть предмет во второй руке, например щит.",
   "better_horizon.hidearmor.others": "И у других игроков",
   "better_horizon.hidearmor.others.tooltip": "Скрывать выбранные части у всех игроков, а не только у вас.",
-  "better_horizon.key.hidearmor": "Показать или скрыть броню"
+  "better_horizon.key.hidearmor": "Показать или скрыть броню",
+  "better_horizon.module.easyshulkerboxes": "Шалкеры в инвентаре",
+  "better_horizon.module.easyshulkerboxes.tooltip": "ПКМ стаком по шалкеру в инвентаре кладёт стак внутрь, ПКМ пустым курсором достаёт последний стак (порт Easy Shulker Boxes от Fuzs, MPL-2.0)."
 }
