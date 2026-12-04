@@ -15,5 +15,7 @@
   "better_horizon.module.shulkerboxtooltip.tooltip": "Подсказка шалкера и других заполненных контейнеров показывает, что внутри (порт ShulkerBoxTooltip от MisterPeModder, MIT).",
   "better_horizon.module.easy_freecam": "Свободная камера",
   "better_horizon.module.easy_freecam.tooltip": "Клавиша (по умолчанию F6) отцепляет камеру: летайте ею клавишами движения, пока игрок стоит на месте (порт Easy Freecam от Elpu7, MIT).",
-  "better_horizon.key.freecam": "Свободная камера"
+  "better_horizon.key.freecam": "Свободная камера",
+  "better_horizon.module.smooth_steps": "Плавные ступеньки",
+  "better_horizon.module.smooth_steps.tooltip": "Камера плавно поднимается по ступенькам и плитам, без рывка (порт Smooth Steps от Countered!, MIT)."
 }

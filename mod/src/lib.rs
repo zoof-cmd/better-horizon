@@ -13,6 +13,7 @@ mod flyspeed;
 mod rightclickharvest;
 mod shearablevines;
 mod shulkerboxtooltip;
+mod smooth_steps;
 mod universalbonemeal;
 
 const MOD_ID: &str = "better_horizon";
@@ -27,6 +28,7 @@ const MODULES: &[(&str, bool)] = &[
     ("flyspeed", true),
     ("shulkerboxtooltip", true),
     ("easy_freecam", true),
+    ("smooth_steps", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -105,6 +107,10 @@ impl Hooks for Mod {
     }
 
     fn camera_pose(&self, host: &dyn ClientHost, event: &mut CameraPoseEvent<'_>) {
+        // Smooth the player's own camera first; a free camera then replaces the position.
+        if on(host.setting(MOD_ID, "smooth_steps")) {
+            smooth_steps::camera_pose(host, event);
+        }
         easy_freecam::camera_pose(host, event);
     }
 
