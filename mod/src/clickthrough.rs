@@ -106,12 +106,10 @@ fn shift_down(host: &dyn Host, player: PlayerRef) -> bool {
 
 /// The acting player and the container behind the frame they right-clicked, when that click goes
 /// through to the container. `None` whenever the vanilla interaction must keep running.
-fn behind_frame(host: &dyn Host, event: &EntityInteractEvent<'_>) -> Option<(PlayerRef, BlockEntityRef)> {
+fn behind_frame(host: &dyn Host, player: PlayerRef, event: &EntityInteractEvent<'_>) -> Option<(PlayerRef, BlockEntityRef)> {
     if !FRAMES.contains(&event.kind) {
         return None;
     }
-    // The acting player: the one whose action this hook hears; the event itself carries no uuid.
-    let player = host.players().acting_player()?;
     if shift_down(host, player) {
         return None;
     }
@@ -184,7 +182,9 @@ pub fn entity_interact(host: HostSide, event: &mut EntityInteractEvent<'_>) -> O
             if module_off(&*server) {
                 return None;
             }
-            let Some((player, container)) = behind_frame(&*server, event) else { return None };
+            // The acting player: the one whose action this hook hears; the event names none.
+            let player = server.players().acting_player()?;
+            let Some((player, container)) = behind_frame(&*server, player, event) else { return None };
             // A refused open keeps vanilla: the framed item is rotated as usual.
             if !matches!(player.open_menu(&mut *server, container), Ok(true)) {
                 return None;
@@ -199,7 +199,8 @@ pub fn entity_interact(host: HostSide, event: &mut EntityInteractEvent<'_>) -> O
             // TODO(api): `hanging_direction` is documented as a server-side read; if it answers
             // `None` on a client the check falls through and the client predicts the vanilla frame
             // rotation while the server opens the container.
-            if behind_frame(&*client, event).is_none() {
+            let player = client.local_player()?;
+            if behind_frame(&*client, player, event).is_none() {
                 return None;
             }
             Some(InteractionResult::Success)
