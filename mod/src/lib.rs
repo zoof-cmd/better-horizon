@@ -6,6 +6,7 @@
 //! toggle is on.
 use mod_api::*;
 
+mod fallingtree;
 mod rightclickharvest;
 mod shearablevines;
 mod universalbonemeal;
@@ -17,6 +18,7 @@ const MODULES: &[(&str, bool)] = &[
     ("shearablevines", true),
     ("rightclickharvest", true),
     ("universalbonemeal", true),
+    ("fallingtree", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -61,5 +63,12 @@ impl Hooks for Mod {
             return Flow::Continue;
         }
         universalbonemeal::bonemeal(host, event)
+    }
+
+    fn break_block(&self, host: &mut dyn ServerHost, event: &mut BreakBlockEvent<'_>) -> Flow {
+        if host.setting(MOD_ID, "fallingtree").as_deref() == Some("false") {
+            return Flow::Continue;
+        }
+        fallingtree::break_block(host, event)
     }
 }

@@ -4,5 +4,7 @@
   "better_horizon.module.rightclickharvest": "Right Click Harvest",
   "better_horizon.module.rightclickharvest.tooltip": "Right-click a ripe crop to harvest and replant it (port of Right Click Harvest by Jamalam, MIT).",
   "better_horizon.module.universalbonemeal": "Universal Bone Meal",
-  "better_horizon.module.universalbonemeal.tooltip": "Bone meal grows sugar cane, cactus, vines and nether wart (port of Universal Bone Meal by Fuzs, MPL-2.0)."
+  "better_horizon.module.universalbonemeal.tooltip": "Bone meal grows sugar cane, cactus, vines and nether wart (port of Universal Bone Meal by Fuzs, MPL-2.0).",
+  "better_horizon.module.fallingtree": "Falling Tree",
+  "better_horizon.module.fallingtree.tooltip": "Chop one log of a tree with an axe to fell the whole tree; sneak to break a single log (port of FallingTree by Rakambda, LGPL-3.0)."
 }

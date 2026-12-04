@@ -8,6 +8,7 @@ the original licence and author stay with the module.
 | shearablevines | [Shearable Vines](https://github.com/Roundaround/mc-fabric-shearable-vines) 2.0.0+26.3 | Roundaround | MIT | `src/shearablevines.rs` |
 | rightclickharvest | [Right Click Harvest](https://github.com/JamCoreModding/right-click-harvest) 4.6.2+26.3.x | Jamalam | MIT | `src/rightclickharvest.rs` |
 | universalbonemeal | [Universal Bone Meal](https://github.com/Fuzss/universal-bone-meal) 26.3.1 | Fuzs | MPL-2.0 (the module file stays MPL-2.0) | `src/universalbonemeal.rs` |
+| fallingtree | [FallingTree](https://github.com/RakambdaOrg/FallingTree) 25 | Rakambda | LGPL-3.0 (the module file stays LGPL-3.0) | `src/fallingtree.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 
