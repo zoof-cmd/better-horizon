@@ -15,7 +15,7 @@ the original licence and author stay with the module.
 | smooth_steps | [Smooth Steps](https://modrinth.com/mod/smooth-steps) 1.2.1 | Countered! | MIT | `src/smooth_steps.rs` |
 | invmove | [InvMove](https://github.com/PieKing1215/InvMove) 0.9.6 | PieKing1215 | LGPL-3.0-only (the module file stays LGPL-3.0-only) | `src/invmove.rs` |
 | bundlegui | BundleGui 1.0.0 (no source link in the jar) | BoboTweaks | MIT (code and the textures in `assets/better_horizon/textures/gui/sprites/bundlegui/`) | `src/bundlegui.rs` |
-| hidearmor | Hide Your Armor 1.7.1 | G10W5 | MIT | `src/hidearmor.rs` |
+| hidearmor | Hide Your Armor 1.7.1 | G10W5 | MIT per fabric.mod.json; the jar LICENSE file is CC0 | `src/hidearmor.rs` |
 
 Original licence texts are the `LICENSE-<module>` files beside this one.
 
