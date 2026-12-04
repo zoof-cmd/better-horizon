@@ -104,15 +104,23 @@ fn with_contents(shulker: &ItemStack, entries: Vec<(i32, Compound)>) -> Option<I
     Some(changed)
 }
 
-/// Swaps the clicked slot's box for `changed`; on any refusal the slot keeps its box.
-fn replace(clicked: &mut dyn SlotView, changed: ItemStack) -> bool {
-    let Some(original) = clicked.safe_take(1, 1) else { return false };
-    if clicked.safe_insert(Some(changed), 1).is_none() {
-        return true;
-    }
-    // The changed box did not go in: put the original back as it was.
-    let _ = clicked.safe_insert(Some(original), 1);
-    false
+/// Swaps the clicked slot's box for `$changed`; on any refusal the slot keeps its box.
+/// A macro: the slot's trait is not exported, so no function can name its type.
+macro_rules! replace {
+    ($clicked:expr, $changed:expr) => {{
+        match $clicked.safe_take(1, 1) {
+            None => false,
+            Some(original) => {
+                if $clicked.safe_insert(Some($changed), 1).is_none() {
+                    true
+                } else {
+                    // The changed box did not go in: put the original back as it was.
+                    let _ = $clicked.safe_insert(Some(original), 1);
+                    false
+                }
+            }
+        }
+    }};
 }
 
 pub fn item_stacked_on_other(context: &dyn LoopContext, event: &mut ItemStackedOnOtherEvent<'_, '_>) -> Flow {
@@ -141,7 +149,7 @@ pub fn item_stacked_on_other(context: &dyn LoopContext, event: &mut ItemStackedO
             let Some(item) = encode(&carried) else { return Flow::Continue };
             entries.push((free, item));
             let Some(changed) = with_contents(&shulker, entries) else { return Flow::Continue };
-            if !replace(click.clicked, changed) {
+            if !replace!(click.clicked, changed) {
                 return Flow::Continue;
             }
             click.carried.set(None);
@@ -158,7 +166,7 @@ pub fn item_stacked_on_other(context: &dyn LoopContext, event: &mut ItemStackedO
             let (_, item) = entries.remove(at);
             let Some(taken) = decode(&item) else { return Flow::Continue };
             let Some(changed) = with_contents(&shulker, entries) else { return Flow::Continue };
-            if !replace(click.clicked, changed) {
+            if !replace!(click.clicked, changed) {
                 return Flow::Continue;
             }
             click.carried.set(Some(taken));
