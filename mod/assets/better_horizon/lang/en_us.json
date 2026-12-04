@@ -43,5 +43,7 @@
   "better_horizon.module.clickthrough": "ClickThrough",
   "better_horizon.module.clickthrough.tooltip": "Right-click a wall sign or an item frame on a chest or another container to open the container; sneak to use the sign or frame (port of ClickThrough Plus by cassiancc, MIT).",
   "better_horizon.module.visuality": "Visuality",
-  "better_horizon.module.visuality.tooltip": "Amethyst buds and clusters sparkle, souls rise from soul sand and soil (port of Visuality by PinkGoosik, MIT; vanilla particles)."
+  "better_horizon.module.visuality.tooltip": "Amethyst buds and clusters sparkle, souls rise from soul sand and soil (port of Visuality by PinkGoosik, MIT; vanilla particles).",
+  "better_horizon.module.overflowingbars": "Overflowing Bars",
+  "better_horizon.module.overflowingbars.tooltip": "Health, absorption and armor above 20 stay in one row: further points are drawn over it, with a ×N count of the layers (port of Overflowing Bars by Fuzs, MPL-2.0)."
 }

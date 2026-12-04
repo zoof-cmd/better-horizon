@@ -43,5 +43,7 @@
   "better_horizon.module.clickthrough": "Клик сквозь табличку",
   "better_horizon.module.clickthrough.tooltip": "ПКМ по табличке или рамке на сундуке или другом контейнере открывает контейнер; присядьте, чтобы использовать саму табличку или рамку (порт ClickThrough Plus от cassiancc, MIT).",
   "better_horizon.module.visuality": "Частицы окружения",
-  "better_horizon.module.visuality.tooltip": "Аметист поблёскивает, над песком и почвой душ поднимаются души (порт Visuality от PinkGoosik, MIT; ванильные частицы)."
+  "better_horizon.module.visuality.tooltip": "Аметист поблёскивает, над песком и почвой душ поднимаются души (порт Visuality от PinkGoosik, MIT; ванильные частицы).",
+  "better_horizon.module.overflowingbars": "Сердца в один ряд",
+  "better_horizon.module.overflowingbars.tooltip": "Здоровье, поглощение и броня сверх 20 не растут новыми рядами: следующие очки рисуются поверх, рядом число слоёв ×N (порт Overflowing Bars от Fuzs, MPL-2.0)."
 }

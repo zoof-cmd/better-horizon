@@ -14,6 +14,7 @@ mod fallingtree;
 mod hidearmor;
 mod flyspeed;
 mod invmove;
+mod overflowingbars;
 mod rightclickharvest;
 mod shearablevines;
 mod shulkerboxtooltip;
@@ -41,6 +42,7 @@ const MODULES: &[(&str, bool)] = &[
     ("smoothswapping", true),
     ("clickthrough", true),
     ("visuality", true),
+    ("overflowingbars", true),
 ];
 
 /// Whether module `key` is on: the player's toggle, else its default (on).
@@ -84,6 +86,18 @@ impl Hooks for Mod {
         }
         // The module reads its own toggle (on both sides, so the prediction agrees).
         clickthrough::use_item_on_block(host, event)
+    }
+
+    fn health_hud(
+        &self,
+        host: &mut dyn ClientHost,
+        event: &mut HealthHudEvent<'_>,
+    ) -> Option<Vec<GuiDraw>> {
+        if on(host.setting(MOD_ID, "overflowingbars")) {
+            overflowingbars::health_hud(host, event)
+        } else {
+            None
+        }
     }
 
     fn level_tick_post(&self, host: HostSide, event: &mut LevelTickPostEvent) {
