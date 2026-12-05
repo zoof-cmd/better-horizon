@@ -1,27 +1,10 @@
 # Better Horizon
 
-Popular Fabric quality-of-life mods, ported to [Horizon](https://github.com/zoof-cmd/horizon)
-(Minecraft: Java Edition 26.3 rewritten in Rust) as one native mod. Each port is a module you can
-turn on or off in the mod's settings.
+Better Horizon is being rebuilt on top of **Horizon Core API**, a Fabric-API- and NeoForge-shaped
+library for Horizon native mods.
 
-Not affiliated with Mojang, Microsoft or the authors of the original mods.
+The first version (17 ported modules) is kept unchanged on the
+[`legacy-v0`](https://github.com/zoof-cmd/better-horizon/tree/legacy-v0) branch. Its modules move
+back here one by one once the library offers what they need.
 
-## Install
-
-Download `better_horizon-<version>.hmod` from the [releases](../../releases) and put it into the
-instance's `horizon-native-mods/` folder. The launcher compiles it against your Horizon build.
-
-## Modules
-
-See [`mod/NOTICE.md`](mod/NOTICE.md): what each module ports, from whom and under which licence.
-
-## Building
-
-Every push is packaged and compiled in GitHub Actions against the newest
-`zoof-cmd/horizon` nightly that ships the Linux native SDK (`.github/workflows/build.yml`).
-A `v*` tag publishes the `.hmod` as a release.
-
-## Licence
-
-GPL-3.0-or-later (`LICENSE`). Ported modules keep their original licences, listed in
-`mod/NOTICE.md`; all of them are compatible with the GPL.
+Licence: GPL-3.0-or-later. Each ported module keeps its original licence and author.
